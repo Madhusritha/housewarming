@@ -1,0 +1,737 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    overflow-x: hidden;
+}
+
+
+/* ==============================
+   TRADITIONAL TORANAM
+============================== */
+
+.toranam {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    padding: 7px;
+
+    background: rgba(91, 43, 15, 0.9);
+
+    color: #ffd166;
+
+    font-size: 22px;
+
+    letter-spacing: 4px;
+
+    z-index: 100;
+}
+
+
+/* ==============================
+   FALLING FLOWERS
+============================== */
+
+.petal {
+    position: fixed;
+
+    top: -30px;
+
+    z-index: 50;
+
+    pointer-events: none;
+
+    animation: falling linear infinite;
+}
+
+.p1 {
+    left: 10%;
+    animation-duration: 7s;
+}
+
+.p2 {
+    left: 30%;
+    animation-duration: 9s;
+}
+
+.p3 {
+    left: 55%;
+    animation-duration: 6s;
+}
+
+.p4 {
+    left: 75%;
+    animation-duration: 8s;
+}
+
+.p5 {
+    left: 90%;
+    animation-duration: 10s;
+}
+
+
+/* ==============================
+   FIRST SCREEN
+============================== */
+
+.welcome-screen {
+
+    min-height: 100vh;
+
+    padding: 65px 20px 30px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 25px;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            rgba(73, 35, 12, 0.35),
+            rgba(73, 35, 12, 0.35)
+        ),
+        #8b4513;
+}
+
+
+/* ==============================
+   FAMILY PHOTO
+============================== */
+
+.family-photo {
+
+    width: 42%;
+
+    max-width: 500px;
+
+    height: 600px;
+
+    overflow: hidden;
+
+    border-radius: 25px;
+
+    border: 7px solid #f5d58a;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.45);
+
+    position: relative;
+}
+
+.family-photo::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            transparent 75%,
+            rgba(50,20,5,0.35)
+        );
+
+    pointer-events: none;
+}
+
+.family-photo img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* ==============================
+   INVITATION CARD
+============================== */
+
+.invitation-card {
+
+    width: 48%;
+
+    max-width: 560px;
+
+    padding: 40px 30px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(255, 249, 231, 0.97),
+            rgba(255, 243, 210, 0.97)
+        );
+
+    border: 3px solid #d4a84f;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.35);
+
+    position: relative;
+
+    animation: cardAppear 1s ease;
+}
+
+
+/* Decorative corners */
+
+.invitation-card::before,
+.invitation-card::after {
+
+    content: "🌺";
+
+    position: absolute;
+
+    font-size: 42px;
+}
+
+.invitation-card::before {
+
+    top: 10px;
+    left: 15px;
+}
+
+.invitation-card::after {
+
+    bottom: 10px;
+    right: 15px;
+}
+
+
+.om {
+
+    font-size: 45px;
+
+    color: #9b5d16;
+
+    margin-bottom: 5px;
+}
+
+
+.traditional-title {
+
+    font-size: 25px;
+
+    color: #8b4513;
+
+    font-weight: bold;
+}
+
+
+.telugu-title {
+
+    font-size: 23px;
+
+    margin-top: 5px;
+
+    color: #a0522d;
+}
+
+
+.gold-line {
+
+    color: #c28b27;
+
+    margin: 15px 0;
+
+    font-size: 17px;
+}
+
+
+.invitation-card h1 {
+
+    font-size: 39px;
+
+    color: #8b1e3f;
+
+    margin-bottom: 20px;
+}
+
+
+.question {
+
+    color: #5b4636;
+
+    font-size: 20px;
+
+    line-height: 1.6;
+}
+
+
+.question span {
+
+    color: #8b1e3f;
+
+    font-weight: bold;
+}
+
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    margin-top: 30px;
+}
+
+
+button {
+
+    padding: 15px 35px;
+
+    border-radius: 50px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    font-family: Georgia, serif;
+}
+
+
+#yesButton {
+
+    background:
+        linear-gradient(
+            135deg,
+            #8b1e3f,
+            #c62855
+        );
+
+    color: white;
+
+    border: 2px solid #d4a84f;
+
+    box-shadow:
+        0 7px 20px rgba(139,30,63,0.35);
+}
+
+
+#yesButton:hover {
+
+    transform: scale(1.1);
+}
+
+
+#noButton {
+
+    background: #fffaf0;
+
+    color: #8b1e3f;
+
+    border: 2px solid #c28b27;
+}
+
+
+.presence {
+
+    margin-top: 25px;
+
+    font-size: 14px;
+
+    color: #725c4a;
+
+    font-style: italic;
+}
+
+
+.diyas {
+
+    margin-top: 20px;
+
+    font-size: 25px;
+}
+
+
+/* ==============================
+   SECOND SCREEN
+============================== */
+
+.celebration-screen {
+
+    min-height: 100vh;
+
+    padding: 70px 20px 40px;
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background-image:
+        url("house.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-attachment: fixed;
+}
+
+
+.celebration-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            rgba(50,20,5,0.45),
+            rgba(50,20,5,0.55)
+        );
+}
+
+
+.celebration-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    max-width: 700px;
+
+    text-align: center;
+}
+
+
+.celebration-decoration {
+
+    font-size: 28px;
+
+    margin-bottom: 15px;
+}
+
+
+.celebration-content > h1 {
+
+    font-size: 40px;
+
+    color: #fff3c4;
+
+    text-shadow:
+        0 3px 10px rgba(0,0,0,0.7);
+}
+
+
+.welcome-text {
+
+    margin-top: 10px;
+
+    color: white;
+
+    font-size: 20px;
+
+    line-height: 1.6;
+}
+
+
+.welcome-text span {
+
+    color: #ffe49a;
+
+    font-weight: bold;
+}
+
+
+/* ==============================
+   HOUSE PHOTO
+============================== */
+
+.house-photo {
+
+    width: 90%;
+
+    max-width: 500px;
+
+    margin: 25px auto;
+
+    border: 5px solid #e8bd5a;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.5);
+}
+
+
+.house-photo img {
+
+    width: 100%;
+
+    display: block;
+}
+
+
+/* ==============================
+   DETAILS CARD
+============================== */
+
+.details-card {
+
+    width: 90%;
+
+    max-width: 600px;
+
+    margin: auto;
+
+    padding: 30px 25px;
+
+    background:
+        rgba(255,248,226,0.96);
+
+    border:
+
+        3px solid #d4a84f;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 50px rgba(0,0,0,0.35);
+}
+
+
+.small-om {
+
+    font-size: 35px;
+}
+
+
+.details-card h2 {
+
+    color: #8b4513;
+
+    font-size: 30px;
+}
+
+
+.date {
+
+    font-size: 24px;
+
+    color: #8b1e3f;
+
+    font-weight: bold;
+
+    margin: 15px 0;
+}
+
+
+.venue {
+
+    color: #5b4636;
+
+    font-size: 17px;
+
+    margin: 15px 0;
+}
+
+
+.heartily {
+
+    font-size: 21px;
+
+    color: #8b1e3f;
+
+    font-weight: bold;
+
+    margin-top: 15px;
+}
+
+
+.special {
+
+    margin-top: 15px;
+
+    color: #725c4a;
+
+    font-style: italic;
+
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   HIDDEN
+============================== */
+
+.hidden {
+
+    display: none !important;
+}
+
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes falling {
+
+    0% {
+
+        transform:
+            translateY(-50px)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    10% {
+
+        opacity: 1;
+    }
+
+    100% {
+
+        transform:
+            translateY(110vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+@keyframes cardAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px)
+            scale(0.95);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 800px) {
+
+    .welcome-screen {
+
+        flex-direction: column;
+
+        padding-top: 75px;
+    }
+
+
+    .family-photo {
+
+        width: 90%;
+
+        height: 420px;
+
+        max-width: 450px;
+    }
+
+
+    .invitation-card {
+
+        width: 92%;
+
+        padding: 35px 20px;
+    }
+
+
+    .invitation-card h1 {
+
+        font-size: 30px;
+    }
+
+
+    .traditional-title {
+
+        font-size: 21px;
+    }
+
+
+    .telugu-title {
+
+        font-size: 20px;
+    }
+
+
+    .question {
+
+        font-size: 18px;
+    }
+
+
+    .buttons {
+
+        gap: 12px;
+    }
+
+
+    button {
+
+        padding: 13px 27px;
+
+        font-size: 16px;
+    }
+
+
+    .celebration-content > h1 {
+
+        font-size: 29px;
+    }
+
+
+    .date {
+
+        font-size: 20px;
+    }
+
+}
